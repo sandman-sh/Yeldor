@@ -1,0 +1,246 @@
+@import url('https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700;900&family=JetBrains+Mono:wght@400;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-grotesk: "Space Grotesk", sans-serif;
+  --font-mono: "JetBrains Mono", "Courier New", monospace;
+
+  --color-cyberyellow: #EBF0FF; /* Soft Lilac primary background */
+  --color-neonmint: #2DD4BF;     /* Cyan Teal accent */
+  --color-hotorange: #FF6B35;    /* Premium Coral accent */
+  
+  --color-primary-indigo: #4F46E5; /* Royal Indigo */
+  --color-dark-obsidian: #0F172A;
+
+  --shadow-brutal: 6px 6px 0px 0px #000000;
+  --shadow-brutal-active: 2px 2px 0px 0px #000000;
+  --shadow-brutal-lg: 10px 10px 0px 0px #000000;
+}
+
+/* === BASE === */
+@layer base {
+  body {
+    @apply font-grotesk bg-[#EBF0FF] text-black m-0 p-0 overflow-x-hidden;
+    background-image:
+      radial-gradient(circle at 15% 15%, rgba(99, 102, 241, 0.07) 0%, transparent 45%),
+      radial-gradient(circle at 85% 85%, rgba(45, 212, 191, 0.05) 0%, transparent 45%);
+    min-height: 100vh;
+  }
+
+  ::selection {
+    background: #000000;
+    color: #2DD4BF;
+  }
+}
+
+/* === CARD-BASED COMPONENTS === */
+
+.brutal-card {
+  @apply bg-white text-black border-4 border-black shadow-brutal p-6 relative rounded-2xl;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.brutal-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0px 0px #000000;
+}
+
+.brutal-card-black {
+  @apply bg-[#0F172A] text-slate-100 border-4 border-black shadow-brutal p-6 relative rounded-2xl;
+  transition: transform 150ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 150ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+.brutal-card-black:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0px 0px #000000;
+}
+
+.brutal-input {
+  @apply bg-white text-black font-bold border-4 border-black py-3 px-4 focus:outline-none placeholder:text-slate-400 rounded-xl;
+  box-shadow: 3px 3px 0px 0px #000000;
+  transition: box-shadow 100ms ease, transform 100ms ease, border-color 150ms ease;
+}
+.brutal-input:focus {
+  box-shadow: 5px 5px 0px 0px #000000;
+  @apply border-indigo-600;
+}
+
+/* === BUTTON COMPONENTS === */
+
+.brutal-btn {
+  @apply bg-white text-black font-extrabold py-3 px-6 border-4 border-black shadow-brutal focus:outline-none select-none inline-flex items-center justify-center gap-2 text-center cursor-pointer relative overflow-hidden rounded-xl;
+  transition: transform 80ms ease, box-shadow 80ms ease, background-color 150ms ease;
+}
+.brutal-btn:hover {
+  @apply bg-slate-100;
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0px 0px #000000;
+}
+.brutal-btn:active {
+  transform: translate(4px, 4px);
+  box-shadow: 2px 2px 0px 0px #000000;
+}
+
+.brutal-btn-primary {
+  @apply bg-[#FF6B35] text-white font-extrabold py-3 px-6 border-4 border-black shadow-brutal focus:outline-none select-none inline-flex items-center justify-center gap-2 text-center cursor-pointer relative overflow-hidden rounded-xl;
+  transition: transform 80ms ease, box-shadow 80ms ease, background-color 150ms ease;
+}
+.brutal-btn-primary:hover {
+  background-color: #f05e26;
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0px 0px #000000;
+}
+.brutal-btn-primary:active {
+  transform: translate(4px, 4px);
+  box-shadow: 2px 2px 0px 0px #000000;
+}
+
+.brutal-btn-accent {
+  @apply bg-[#2DD4BF] text-black font-extrabold py-3 px-6 border-4 border-black shadow-brutal focus:outline-none select-none inline-flex items-center justify-center gap-2 text-center cursor-pointer relative overflow-hidden rounded-xl;
+  transition: transform 80ms ease, box-shadow 80ms ease, background-color 150ms ease;
+}
+.brutal-btn-accent:hover {
+  background-color: #24bfa9;
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0px 0px #000000;
+}
+.brutal-btn-accent:active {
+  transform: translate(4px, 4px);
+  box-shadow: 2px 2px 0px 0px #000000;
+}
+
+.brutal-btn-danger {
+  @apply bg-rose-500 text-white font-extrabold py-3 px-6 border-4 border-black shadow-brutal focus:outline-none select-none inline-flex items-center justify-center gap-2 text-center cursor-pointer relative overflow-hidden rounded-xl;
+  transition: transform 80ms ease, box-shadow 80ms ease, background-color 150ms ease;
+}
+.brutal-btn-danger:hover {
+  @apply bg-rose-600;
+  transform: translate(-2px, -2px);
+  box-shadow: 8px 8px 0px 0px #000000;
+}
+.brutal-btn-danger:active {
+  transform: translate(4px, 4px);
+  box-shadow: 2px 2px 0px 0px #000000;
+}
+
+/* Custom extra tags */
+.brutal-tag {
+  @apply text-[10px] font-extrabold uppercase tracking-widest px-2.5 py-1 border-2 border-black rounded bg-white text-black;
+  transition: transform 100ms ease;
+}
+.brutal-tag:hover {
+  transform: scale(1.05) rotate(-1deg);
+}
+
+/* === SCROLLBAR === */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: #EBF0FF; border-left: 4px solid #000000; }
+::-webkit-scrollbar-thumb { background: #000000; border: 2px solid #EBF0FF; }
+::-webkit-scrollbar-thumb:hover { background: #2DD4BF; }
+
+/* === KEYFRAME ANIMATIONS === */
+@keyframes marquee {
+  0% { transform: translate3d(0, 0, 0); }
+  100% { transform: translate3d(-50%, 0, 0); }
+}
+.animate-marquee {
+  display: flex;
+  width: max-content;
+  animation: marquee 25s linear infinite;
+}
+
+@keyframes scanline {
+  0% { top: -100%; }
+  100% { top: 100%; }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 5px rgba(45,212,191,0.3), 0 0 10px rgba(45,212,191,0.1); }
+  50% { box-shadow: 0 0 15px rgba(45,212,191,0.6), 0 0 30px rgba(45,212,191,0.2); }
+}
+
+@keyframes rotating-border {
+  0% { border-color: #2DD4BF; }
+  33% { border-color: #EBF0FF; }
+  66% { border-color: #FF6B35; }
+  100% { border-color: #2DD4BF; }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(1deg); }
+  50% { transform: translateY(-5px) rotate(2deg); }
+}
+
+@keyframes typewriter-blink {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0; }
+}
+
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* === ANIMATION UTILITY CLASSES === */
+.animate-fade-in-up { animation: fade-in-up 0.4s ease-out forwards; }
+.animate-float { animation: float 4s ease-in-out infinite; }
+.animate-pulse-glow { animation: pulse-glow 2.5s ease-in-out infinite; }
+.animate-rotating-border { animation: rotating-border 3s linear infinite; }
+
+/* Terminal scanline overlay */
+.terminal-scanline::after {
+  content: '';
+  position: absolute;
+  top: -100%;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(to bottom, transparent, rgba(45,212,191,0.15), transparent);
+  animation: scanline 4s linear infinite;
+  pointer-events: none;
+}
+
+/* Terminal cursor blink */
+.terminal-cursor::after {
+  content: '█';
+  animation: typewriter-blink 1s step-end infinite;
+  color: #2DD4BF;
+}
+
+/* Status indicator pulsing dot */
+.status-dot-active {
+  position: relative;
+}
+.status-dot-active::before {
+  content: '';
+  position: absolute;
+  inset: -3px;
+  border-radius: 50%;
+  background: inherit;
+  animation: pulse-glow 1.5s ease-in-out infinite;
+  opacity: 0.6;
+}
+
+/* Pool card hover glow effect */
+.pool-card {
+  transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+}
+.pool-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 8px 8px 0px 0px #000000;
+  @apply border-[#FF6B35];
+}
+
+/* Proposal card attention grabber */
+.proposal-card {
+  animation: fade-in-up 0.5s ease-out;
+  border: 4px solid;
+  animation: rotating-border 2s linear infinite, fade-in-up 0.5s ease-out;
+}
+
+/* Disabled button state */
+.brutal-btn:disabled, .brutal-btn-primary:disabled, .brutal-btn-accent:disabled, .brutal-btn-danger:disabled {
+  opacity: 0.45 !important;
+  cursor: not-allowed !important;
+  transform: none !important;
+  box-shadow: 4px 4px 0px 0px #000000 !important;
+  @apply bg-slate-200 text-slate-500 border-slate-400;
+}

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100%" height="100%">
+  <!-- Offset solid black background circle for shadow offset -->
+  <circle cx="53" cy="53" r="44" fill="#000000" />
+  <!-- Border and Coral face of the coin -->
+  <circle cx="50" cy="50" r="44" fill="#FF6B35" stroke="#000000" stroke-width="6" />
+  <!-- Stylized inner Y path mapping yield flow -->
+  <path d="M32,32 L47,51.5 L47,73 L53,73 L53,51.5 L68,32" fill="none" stroke="#000000" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" />
+  <path d="M32,32 L47,51.5 L47,73 L53,73 L53,51.5 L68,32" fill="none" stroke="#2DD4BF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" />
+</svg>
